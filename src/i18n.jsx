@@ -127,6 +127,18 @@ const translations = {
 
 const supplemental = {
   fr: {
+    'Personal project': 'Projet personnel',
+    'Hand Gesture LED Controller': 'Contrôle de LED par gestes de la main',
+    'Oct 2026': 'Oct. 2026',
+    'Built a computer vision system that controls five LEDs on an ESP32 over Wi-Fi in real time. A webcam tracks the hand, and each LED mirrors whether its finger is raised.': 'Réalisation d’un système de vision par ordinateur qui commande cinq LED d’un ESP32 en Wi-Fi et en temps réel. Une webcam suit la main, et chaque LED indique si le doigt correspondant est levé.',
+    'Tracked the hand with Python, OpenCV, and the Google MediaPipe Hand Landmarker, which detects 21 landmarks per frame.': 'Suivi de la main avec Python, OpenCV et le Hand Landmarker de Google MediaPipe, qui détecte 21 points de repère par image.',
+    'Turned the landmarks into a 5-bit finger state, such as 01100, using simple finger rules.': 'Conversion des points de repère en un état des doigts sur 5 bits, par exemple 01100, à l’aide de règles simples.',
+    'Designed a lightweight HTTP protocol over Wi-Fi between the computer and the ESP32.': 'Conception d’un protocole HTTP léger en Wi-Fi entre l’ordinateur et l’ESP32.',
+    'Wrote C++ firmware with PlatformIO to drive one LED per finger through the ESP32 GPIO pins.': 'Développement d’un firmware C++ avec PlatformIO qui pilote une LED par doigt via les broches GPIO de l’ESP32.',
+    'Added a fail-safe that turns every LED off after 2 seconds without a command or when Wi-Fi is lost.': 'Ajout d’une sécurité qui éteint toutes les LED après 2 secondes sans commande ou en cas de perte du Wi-Fi.',
+    'Computer vision': 'Vision par ordinateur',
+    'Demo video of the Hand Gesture LED Controller': 'Vidéo de démonstration du contrôle de LED par gestes',
+    'Demo: the LEDs follow the raised fingers in real time': 'Démo : les LED suivent les doigts levés en temps réel',
     'Collaborated with a team to develop a Raspberry Pi autonomous vehicle, contributing to sensor-based navigation and obstacle detection.': 'Travail en équipe sur un véhicule autonome à base de Raspberry Pi, avec une contribution à la navigation par capteurs et à la détection des obstacles.', 'Contributed to sensor-based navigation.': 'Contribution à la navigation fondée sur les capteurs.', 'Implemented obstacle detection.': 'Mise en place de la détection des obstacles.', 'Developed a Raspberry Pi autonomous vehicle as part of a team challenge.': 'Développement en équipe d’un véhicule autonome à base de Raspberry Pi.',
     'Developed a .NET and SQL Server application with separate administrator and client interfaces, secure data management, scalable clean architecture, and an intuitive user experience.': 'Développement d’une application .NET et SQL Server avec des interfaces séparées pour les administrateurs et les clients, une gestion sécurisée des données, une architecture propre et évolutive et une expérience utilisateur intuitive.',
 
@@ -161,6 +173,18 @@ const supplemental = {
     'Application screens': 'Écrans de l’application', 'Browse selected application screens for': 'Parcourir une sélection d’écrans de l’application',
   },
   ar: {
+    'Personal project': 'مشروع شخصي',
+    'Hand Gesture LED Controller': 'التحكم في المصابيح بإيماءات اليد',
+    'Oct 2026': 'أكتوبر 2026',
+    'Built a computer vision system that controls five LEDs on an ESP32 over Wi-Fi in real time. A webcam tracks the hand, and each LED mirrors whether its finger is raised.': 'طوّرت نظام رؤية حاسوبية يتحكم في خمسة مصابيح LED موصولة بـ ESP32 عبر Wi-Fi وفي الوقت الحقيقي. تتابع كاميرا الويب اليد، ويعكس كل مصباح ما إذا كان الإصبع المقابل له مرفوعاً.',
+    'Tracked the hand with Python, OpenCV, and the Google MediaPipe Hand Landmarker, which detects 21 landmarks per frame.': 'تتبّع اليد باستخدام Python وOpenCV وأداة Hand Landmarker من Google MediaPipe التي تحدد 21 نقطة مرجعية في كل إطار.',
+    'Turned the landmarks into a 5-bit finger state, such as 01100, using simple finger rules.': 'تحويل النقاط المرجعية إلى حالة أصابع من 5 بتات، مثل 01100، باستخدام قواعد بسيطة.',
+    'Designed a lightweight HTTP protocol over Wi-Fi between the computer and the ESP32.': 'تصميم بروتوكول HTTP خفيف عبر Wi-Fi بين الحاسوب وESP32.',
+    'Wrote C++ firmware with PlatformIO to drive one LED per finger through the ESP32 GPIO pins.': 'كتابة برنامج مضمّن بلغة C++ باستخدام PlatformIO لتشغيل مصباح لكل إصبع عبر منافذ GPIO في ESP32.',
+    'Added a fail-safe that turns every LED off after 2 seconds without a command or when Wi-Fi is lost.': 'إضافة آلية أمان تطفئ جميع المصابيح بعد ثانيتين دون أوامر أو عند انقطاع Wi-Fi.',
+    'Computer vision': 'الرؤية الحاسوبية',
+    'Demo video of the Hand Gesture LED Controller': 'فيديو توضيحي للتحكم في المصابيح بإيماءات اليد',
+    'Demo: the LEDs follow the raised fingers in real time': 'عرض توضيحي: تتبع المصابيح الأصابع المرفوعة في الوقت الحقيقي',
     'Collaborated with a team to develop a Raspberry Pi autonomous vehicle, contributing to sensor-based navigation and obstacle detection.': 'تعاونت مع فريق لتطوير مركبة ذاتية القيادة باستخدام Raspberry Pi، وساهمت في الملاحة المعتمدة على المستشعرات واكتشاف العوائق.', 'Contributed to sensor-based navigation.': 'المساهمة في الملاحة المعتمدة على المستشعرات.', 'Implemented obstacle detection.': 'تنفيذ اكتشاف العوائق.', 'Developed a Raspberry Pi autonomous vehicle as part of a team challenge.': 'تطوير مركبة ذاتية القيادة باستخدام Raspberry Pi ضمن تحدٍ جماعي.',
     'Developed a .NET and SQL Server application with separate administrator and client interfaces, secure data management, scalable clean architecture, and an intuitive user experience.': 'طورت تطبيقاً باستخدام .NET وSQL Server بواجهات منفصلة للمسؤولين والعملاء، وإدارة آمنة للبيانات، وبنية نظيفة قابلة للتوسع، وتجربة استخدام سهلة.',
 

@@ -279,7 +279,30 @@ export const secome = {
 };
 
 // Additional projects featured in the portfolio; the CV lists selected projects.
-export const additionalProjects = [{
+export const additionalProjects = [
+    {
+        id: 'hand-led-wifi',
+        type: 'Personal project',
+        title: 'Hand Gesture LED Controller',
+        period: 'Oct 2026',
+        description: 'Built a computer vision system that controls five LEDs on an ESP32 over Wi-Fi in real time. A webcam tracks the hand, and each LED mirrors whether its finger is raised.',
+        icon: 'Hand',
+        status: 'project',
+        highlights: [
+            'Tracked the hand with Python, OpenCV, and the Google MediaPipe Hand Landmarker, which detects 21 landmarks per frame.',
+            'Turned the landmarks into a 5-bit finger state, such as 01100, using simple finger rules.',
+            'Designed a lightweight HTTP protocol over Wi-Fi between the computer and the ESP32.',
+            'Wrote C++ firmware with PlatformIO to drive one LED per finger through the ESP32 GPIO pins.',
+            'Added a fail-safe that turns every LED off after 2 seconds without a command or when Wi-Fi is lost.',
+        ],
+        technologies: ['Python', 'OpenCV', 'MediaPipe', 'ESP32', 'C++', 'PlatformIO', 'Wi-Fi / HTTP', 'Computer vision'],
+        videos: [
+            { src: 'vedio/Enregistrement_HD_15s.mp4', label: 'Demo video of the Hand Gesture LED Controller', caption: 'Demo: the LEDs follow the raised fingers in real time', width: 1280, height: 1032 },
+        ],
+        url: 'https://github.com/mohamed-sellami04/hand-led-wifi',
+        linkLabel: 'View source on GitHub',
+    },
+    {
         id: 'car-analyzer',
         organization: 'Institut International de Technologie (IIT)',
         logo: 'images/education/iit-logo.png',

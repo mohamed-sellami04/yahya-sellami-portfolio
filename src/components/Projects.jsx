@@ -81,6 +81,9 @@ export default function Projects() {
                 {project.highlights?.length > 0 && <section className="project-detail-block"><h4>{t('Key responsibilities')}</h4><ul className="additional-project-highlights">{project.highlights.map(highlight => <li key={highlight}>{t(highlight)}</li>)}</ul></section>}
                 {project.technologies?.length > 0 && <section className="project-detail-block"><h4>{t('Technologies')}</h4><div className="tags">{project.technologies.map(tech => <Tag key={tech}>{t(tech)}</Tag>)}</div></section>}
               </div>
+              {project.videos?.length > 0 && <div className="additional-project-gallery additional-project-videos">
+                {project.videos.map(video => <figure key={video.src}><video src={`${assetUrl(video.src)}#t=0.1`} controls muted playsInline preload="metadata" width={video.width} height={video.height} aria-label={t(video.label)} /><figcaption>{t(video.caption)}</figcaption></figure>)}
+              </div>}
               {project.images?.length > 0 && <div className="additional-project-gallery">
                 {project.images.map(image => <figure key={image.src}><img src={assetUrl(image.src)} alt={t(image.alt)} loading="lazy" width="1280" height="720" /><figcaption>{t(image.caption)}</figcaption></figure>)}
               </div>}
