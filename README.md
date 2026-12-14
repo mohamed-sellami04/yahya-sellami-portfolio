@@ -24,11 +24,11 @@ The deployable website is generated in `dist/`. Do not open `index.html` by doub
 
 ## Visual concept
 
-A simple light portfolio with a compact introduction, clear section spacing, and blue accents. The Home section combines the introduction and About content; detailed BlueBox architecture and feature information can be expanded from the project page.
+A dark, technical design with teal and blue accents, a subtle grid background, and monospace labels. Dark is the default; the sun/moon button switches to a light theme, and the choice is remembered. All colours are theme variables at the top of `src/styles.css`, so both themes stay consistent.
 
 Typography: **Space Grotesk** for headings, **Inter** for body copy, and **IBM Plex Mono** for technical labels. Fonts are bundled and served locally through `@fontsource`; no Google Fonts request is made when viewing the site.
 
-Page order: Home / About, Experience, Skills, Projects, Education, Contact, Footer. The navigation stays visible and adapts to smaller screens. Motion respects reduced-motion preferences.
+Page order: Home, About, Projects, Experience, Skills, Education, Contact, Footer. Projects are shown as a card grid with domain filters (All, Web, Mobile, Embedded & IoT, AI); each card opens a full case study in an overlay. A case study can be linked directly, for example `#project-bluebox` or `#project-hand-led-wifi`. The navigation stays visible and adapts to smaller screens. Motion respects reduced-motion preferences, and Arabic is laid out right to left.
 
 ## Complete project structure
 
@@ -62,15 +62,19 @@ yahya-sellami-portfolio/
     components/
       Navbar.jsx
       Hero.jsx
-      SystemDiagram.jsx
       About.jsx
+      Projects.jsx
+      ProjectModal.jsx
+      BlueboxCaseStudy.jsx
+      SecomeCaseStudy.jsx
+      ProjectCaseStudy.jsx
+      ProjectGallery.jsx
       Experience.jsx
       Skills.jsx
-      Projects.jsx
-      ProjectGallery.jsx
       Education.jsx
       Contact.jsx
       Footer.jsx
+      SystemDiagram.jsx
       ui.jsx
 ```
 
@@ -80,21 +84,25 @@ The hosted editing checkout also has a Sites-managed `.openai/hosting.json`. It 
 
 | Component / file     | Responsibility                                                                  |
 | -------------------- | ------------------------------------------------------------------------------- |
-| `App.jsx`            | Semantic page structure and section composition                                 |
-| `Navbar.jsx`         | Sticky navigation, active section, mobile menu, CV link                         |
-| `Hero.jsx`           | Introduction, availability, actions, contact icons                              |
-| `SystemDiagram.jsx`  | Interactive explanation of the BlueBox architecture                             |
-| `About.jsx`          | Profile, optional portrait, approach, availability                              |
-| `Experience.jsx`     | Professional vertical timeline                                                  |
-| `Skills.jsx`         | Seven skill categories without invented proficiency scores                      |
-| `Projects.jsx`       | BlueBox case study and three explicit project placeholders                      |
-| `ProjectGallery.jsx` | Actual screenshots when configured; reserved image spaces otherwise             |
+| `App.jsx`            | Semantic page structure and section order                                       |
+| `Navbar.jsx`         | Sticky navigation, active section, language, theme toggle, mobile menu          |
+| `Hero.jsx`           | Introduction, profile code card, stats, actions, contact icons                  |
+| `About.jsx`          | Portrait, profile summary, three focus areas, availability                      |
+| `Projects.jsx`       | Project cards with domain filter tabs; opens case studies                        |
+| `ProjectModal.jsx`   | Case-study overlay (Escape / click outside to close, focus kept inside)          |
+| `BlueboxCaseStudy.jsx` | BlueBox case study content, the featured cross-domain project                 |
+| `SecomeCaseStudy.jsx` | SECOME commercial management case study content                                 |
+| `ProjectCaseStudy.jsx` | Case study for each project in `additionalProjects` (video, images, gallery)  |
+| `ProjectGallery.jsx` | Screenshot galleries and the full-screen image viewer                           |
+| `Experience.jsx`     | Internships and community roles as a vertical timeline                          |
+| `Skills.jsx`         | Skill categories without invented proficiency scores                            |
 | `Education.jsx`      | Bachelor’s and current evening engineering studies                              |
 | `Contact.jsx`        | Form validation, copying a draft, mailto mode, optional hosted form delivery    |
 | `Footer.jsx`         | Identity, copyright, links, return to top                                       |
+| `SystemDiagram.jsx`  | Interactive BlueBox architecture diagram (not currently placed on the page)     |
 | `ui.jsx`             | Reusable buttons, icons, tags, social links, section headings, reveal animation |
 | `data/portfolio.js`  | Personal details, skills, timeline, project content, image paths                |
-| `styles.css`         | Tailwind v4 theme, reusable component styles, responsive rules                  |
+| `styles.css`         | Theme variables (dark and light), component styles, responsive and RTL rules    |
 
 ## 1. Personal details and social links
 
@@ -145,13 +153,16 @@ Use a sharp portrait of about 800 × 1000 pixels. WebP or a compressed JPEG is s
 
 BlueBox overview images live in `public/images/bluebox/` and are listed in `bluebox.screenshots` in `src/data/portfolio.js`. System-flow diagrams use `bluebox.architectureDiagrams`; mobile app captures use `bluebox.mobileScreenshots`; embedded controller captures live in `public/images/bluebox/embedded/` and use `bluebox.embeddedScreenshots`. The mobile app and embedded screen albums expand below the overview gallery. Selecting a thumbnail opens the image viewer; use its arrows or the keyboard arrow keys to browse, and press Escape to close it. WebP is recommended for new screenshots to keep the gallery light. Write useful alt text and captions, and only add images that are safe to share. The page’s simple sprout icon is a category illustration, not a reproduction of the BlueBox logo; replace it with your genuine logo if desired.
 
-## 5. Replace the extra project placeholders
+## 5. Add a project
 
-Edit `additionalProjects` in `src/data/portfolio.js`:
+Projects are grouped by domain. The domains are listed in `projectDomains` in `src/data/portfolio.js` (`web`, `mobile`, `embedded`, `ai`); add an entry there to create a new group. Each project appears under its domain filter. BlueBox is the featured card because it covers all three domains.
+
+Add a project to `additionalProjects` in `src/data/portfolio.js` and set its `domain`:
 
 ```js
 {
   id: 'my-project',
+  domain: 'web', // 'web', 'mobile', 'embedded', or 'ai' — or domains: ['embedded', 'ai']
   type: 'Full-stack development',
   title: 'Your real project title',
   description: 'The problem, what you built, and your contribution.',
@@ -159,8 +170,13 @@ Edit `additionalProjects` in `src/data/portfolio.js`:
   status: 'project',
   technologies: ['React', 'Spring Boot', 'PostgreSQL'],
   url: 'https://YOUR_REAL_PROJECT_OR_REPOSITORY_URL',
+  // Optional: videos: [{ src: 'vedio/demo.mp4', label: 'Demo video', caption: 'What the video shows', width: 1280, height: 720 }],
 }
 ```
+
+Optional fields for a fuller case study (see the `rivo` entry for an example): `status: 'in-progress'` shows an "In progress" badge; `steps` (How it works), `features`, `stack` (groups of `{ label, items }`), `challenges` (`{ title, text }`), `testing`, `learned`, and `nextSteps`. Each section appears only when its field is set. A `cover` can also have a `srcLight` image for the light theme.
+
+Cards appear in the order of the `projects` list in `src/components/Projects.jsx` (BlueBox, SECOME, then `additionalProjects` in file order). The card cover is the first image or screenshot; for a video, add a `poster` image. New text is shown in English until you add French and Arabic entries in `src/i18n.jsx`.
 
 Keep `status: 'placeholder'` until you have real work to present. No fake projects are presented as completed.
 

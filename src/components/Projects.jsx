@@ -1,98 +1,139 @@
-import { ArrowUpRight } from 'lucide-react';
-import { additionalProjects, bluebox } from '../data/portfolio';
-import { safeExternalUrl, assetUrl } from '../lib/utils';
-import { Icon, Reveal, SectionHeading, Tag } from './ui';
-import ProjectAccordion from './ProjectAccordion';
-import ProjectGallery from './ProjectGallery';
-import SecomeProject from './SecomeProject';
+import { useCallback, useEffect, useState } from 'react';
+import { ArrowUpRight, CalendarDays, Play } from 'lucide-react';
+import { additionalProjects, bluebox, projectDomains, secome } from '../data/portfolio';
+import { assetUrl } from '../lib/utils';
+import { Icon, Reveal, SectionHeading } from './ui';
+import BlueboxCaseStudy from './BlueboxCaseStudy';
+import SecomeCaseStudy from './SecomeCaseStudy';
+import ProjectCaseStudy from './ProjectCaseStudy';
+import ProjectModal from './ProjectModal';
 import { useLanguage } from '../i18n';
 
+// One list for every project card. Order here is the order of the grid.
+const projects = [
+  {
+    id: 'bluebox',
+    featured: true,
+    title: bluebox.title,
+    subtitle: bluebox.subtitle,
+    organization: 'BlueBox Labs',
+    period: 'Feb 2026 — Jun 2026',
+    type: 'Full-stack & IoT internship',
+    description: bluebox.summary,
+    domains: bluebox.domains,
+    logo: 'images/bluebox/bluebox-labs-logo.png',
+    icon: 'Cpu',
+    cover: { src: bluebox.featuredImage.src, alt: bluebox.featuredImage.alt },
+    technologies: bluebox.technologies,
+    Body: BlueboxCaseStudy,
+  },
+  {
+    id: 'secome',
+    title: secome.title,
+    organization: secome.company,
+    period: 'Jun 2025 — Aug 2025',
+    type: 'Full-stack internship',
+    description: secome.summary,
+    domains: [secome.domain],
+    logo: 'images/secome/secome-logo.png',
+    icon: 'PanelsTopLeft',
+    cover: { src: secome.screenshots[0].src, alt: secome.screenshots[0].alt, fit: 'contain' },
+    technologies: secome.technologies,
+    Body: SecomeCaseStudy,
+  },
+  ...additionalProjects.map(project => {
+    const shot = project.images?.[0] || project.screenshots?.[0];
+    return {
+      ...project,
+      domains: project.domains || [project.domain],
+      cover: project.cover || (shot ? { src: shot.src, alt: shot.alt, fit: project.screenshots?.length ? 'contain' : 'cover' } : null),
+      video: project.videos?.[0],
+      Body: () => <ProjectCaseStudy project={project} />,
+    };
+  }),
+];
+
+// BlueBox keeps its brand name and translates only its subtitle.
+const projectTitle = (project, t) => (project.subtitle ? `${project.title} ${t(project.subtitle)}` : t(project.title));
+
+function Cover({ project }) {
+  const { t } = useLanguage();
+  if (project.video) return <div className="project-cover project-cover--video">
+    {project.video.poster
+      ? <img src={assetUrl(project.video.poster)} alt={t(project.video.label)} loading="lazy" />
+      : <video src={`${assetUrl(project.video.src)}#t=0.1`} muted playsInline preload="metadata" aria-hidden="true" tabIndex={-1} />}
+    <span className="cover-play" aria-hidden="true"><Play size={18} /></span>
+  </div>;
+  if (project.cover) return <div className={`project-cover project-cover--${project.cover.fit || 'cover'}`}>
+    <img className={project.cover.srcLight ? 'theme-dark-only' : undefined} src={assetUrl(project.cover.src)} alt={t(project.cover.alt)} loading="lazy" />
+    {project.cover.srcLight && <img className="theme-light-only" src={assetUrl(project.cover.srcLight)} alt={t(project.cover.alt)} loading="lazy" />}
+  </div>;
+  return <div className="project-cover project-cover--icon"><Icon name={project.icon} size={44} strokeWidth={1.4} /></div>;
+}
 
 export default function Projects() {
   const { t } = useLanguage();
-  return <section id="projects" className="section section--projects" aria-labelledby="projects-title"><div className="container">
-    <Reveal><SectionHeading number="04" eyebrow="SELECTED WORK" title={<span id="projects-title">{t('Code that leaves')}<br /><span className="muted">{t('the screen.')}</span></span>} description={t('Full-stack applications and connected systems built to solve real-world problems.')} /></Reveal>
+  const [filter, setFilter] = useState('all');
+  const [openId, setOpenId] = useState(null);
+  // A case study can be linked directly, for example #project-bluebox.
+  useEffect(() => {
+    const openFromHash = () => {
+      const id = window.location.hash.match(/^#project-(.+)$/)?.[1];
+      if (id && projects.some(project => project.id === id)) setOpenId(id);
+    };
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+    return () => window.removeEventListener('hashchange', openFromHash);
+  }, []);
+  const showProject = id => { setOpenId(id); window.history.replaceState(null, '', `#project-${id}`); };
+  const closeModal = useCallback(() => {
+    setOpenId(null);
+    if (window.location.hash.startsWith('#project-')) window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+  }, []);
+  const domainName = id => t(projectDomains.find(domain => domain.id === id)?.short || id);
+  const filters = [{ id: 'all', short: 'All' }, ...projectDomains];
+  const countFor = id => (id === 'all' ? projects : projects.filter(project => project.domains.includes(id))).length;
+  const visible = filter === 'all' ? projects : projects.filter(project => project.domains.includes(filter));
+  const openProject = projects.find(project => project.id === openId);
 
-    <div className="projects-list">
-      <Reveal>
-        <ProjectAccordion
-          title={`${bluebox.title} ${t(bluebox.subtitle)}`}
-          company="BlueBox Labs"
-          period="Feb 2026 — Jun 2026"
-          type={t('Full-stack & IoT internship')}
-          description={bluebox.summary}
-          logo="images/bluebox/bluebox-labs-logo.png"
-          logoAlt="BlueBox Labs logo"
-          logoWide
-        >
-          <div className="case-study" id="bluebox-case-study">
-            <div className="problem-solution">
-              <div><p className="eyebrow">{t('THE PROBLEM')}</p><h4>{t('Irrigation shouldn’t depend on being there.')}</h4><p>{t('Manual irrigation offers limited remote control and visibility into what is happening at the pump, valves, and controller.')}</p></div>
-              <div><p className="eyebrow accent">{t('THE SOLUTION')}</p><h4>{t('One connected system, from app to field.')}</h4><p>{t(bluebox.summary)} {t('People can set up the controller, manage irrigation remotely, and still use its local screen in the field.')}</p></div>
-            </div>
+  return <section id="projects" className="section section--alt" aria-labelledby="projects-title"><div className="container">
+    <Reveal className="section-head-row">
+      <SectionHeading number="02" eyebrow="SELECTED WORK" title={<span id="projects-title">{t('Code that leaves')} <span className="gradient-text">{t('the screen.')}</span></span>} description={t('Full-stack applications and connected systems built to solve real-world problems.')} />
+      <div className="filter-tabs" role="group" aria-label={t('Filter projects by domain')}>
+        {filters.map(item => <button key={item.id} type="button" className="filter-tab" aria-pressed={filter === item.id} onClick={() => setFilter(item.id)}>
+          {item.icon && <Icon name={item.icon} size={15} />}
+          <span>{t(item.short)}</span>
+          <span className="filter-count">{countFor(item.id)}</span>
+        </button>)}
+      </div>
+    </Reveal>
 
-            <div className="contribution">
-              <div><span className="mono accent">{t('MY CONTRIBUTION')}</span><h4>{t(bluebox.contributionTitle)}</h4></div>
-              <div>{bluebox.contribution.map(paragraph => <p key={paragraph}>{t(paragraph)}</p>)}</div>
-            </div>
-
-            <div className="gallery-heading"><h4>{t('BlueBox in the field')}</h4><span>{t('Connected irrigation hardware')}</span></div>
-            <ProjectGallery featuredScreenshot={bluebox.featuredImage} includeArchitecture={false} />
-
-            <section className="project-details" aria-labelledby="bluebox-technical-overview-title">
-              <div className="project-details-heading"><span><strong id="bluebox-technical-overview-title">{t('Technical overview')}</strong><small>{t('Architecture, capabilities, and tools')}</small></span></div>
-              <div className="project-details-content">
-                <ProjectGallery architectureOnly />
-                <div className="platform-overview">
-                  <div className="platform-heading"><div><span className="mono accent">{t('HOW THE WHOLE SYSTEM FITS TOGETHER')}</span><h4>{t('Phone, services, controller, field.')}</h4></div><p>{t('I contributed features across the mobile app, web dashboard, backend services, and embedded controller, integrating their APIs and device messaging as part of one platform.')}</p></div>
-                  <div className="platform-layers">{bluebox.platformLayers.map(layer => <article className="platform-layer" key={layer.number}>
-                    <div className="platform-layer-top"><span className="mono">{layer.number}</span><Icon name={layer.icon} size={20} /></div>
-                    <h5>{t(layer.title)}</h5><span className="platform-technology">{t(layer.technology)}</span><p>{t(layer.detail)}</p>
-                  </article>)}</div>
-                  <div className="communication-flow"><span className="mono">{t('HOW DATA MOVES')}</span><p>{t(bluebox.communicationFlow)}</p></div>
-                </div>
-
-                <div className="project-features"><h4>{t('What the system supports')}</h4><ul>{bluebox.features.map(([icon, label]) => <li key={label}><Icon name={icon} size={19} /><span>{t(label)}</span></li>)}</ul></div>
-                <div className="project-technologies"><span className="mono">{t('TECHNOLOGY STACK')}</span><div className="tags">{bluebox.technologies.map(tech => <Tag key={tech}>{tech}</Tag>)}</div></div>
-              </div>
-            </section>
+    <div className={`project-grid${filter === 'all' ? ' project-grid--all' : ''}`} aria-live="polite">
+      {visible.map((project, index) => <article key={project.id} className={`project-card${project.featured && filter === 'all' ? ' project-card--featured' : ''}`}>
+        <Cover project={project} />
+        <div className="project-card-body">
+          <div className="project-card-top">
+            <span className="mono project-card-type">{project.featured ? `★ ${t('Featured')}` : t(project.type)}</span>
+            {project.status === 'in-progress'
+              ? <span className="status-badge">{t('In progress')}</span>
+              : project.period && <span className="project-card-period"><CalendarDays size={13} aria-hidden="true" />{t(project.period)}</span>}
           </div>
-        </ProjectAccordion>
-      </Reveal>
-
-      <SecomeProject />
-
-      {[...additionalProjects].sort((a, b) => Number(Boolean(b.period)) - Number(Boolean(a.period))).map((project, i) => {
-        const href = safeExternalUrl(project.url);
-        return <Reveal key={project.id} delay={(i + 2) * 40}>
-          <ProjectAccordion
-            title={project.title}
-            company={project.organization}
-            period={project.period}
-            type={project.type}
-            description={project.description}
-            logo={project.logo}
-            logoAlt={project.logoAlt}
-            logoWide={project.logoWide}
-            icon={project.icon}
-          >
-            <div className="case-study additional-project-content">
-              <div className="project-detail-grid">
-                {project.highlights?.length > 0 && <section className="project-detail-block"><h4>{t('Key responsibilities')}</h4><ul className="additional-project-highlights">{project.highlights.map(highlight => <li key={highlight}>{t(highlight)}</li>)}</ul></section>}
-                {project.technologies?.length > 0 && <section className="project-detail-block"><h4>{t('Technologies')}</h4><div className="tags">{project.technologies.map(tech => <Tag key={tech}>{t(tech)}</Tag>)}</div></section>}
-              </div>
-              {project.videos?.length > 0 && <div className="additional-project-gallery additional-project-videos">
-                {project.videos.map(video => <figure key={video.src}><video src={`${assetUrl(video.src)}#t=0.1`} controls muted playsInline preload="metadata" width={video.width} height={video.height} aria-label={t(video.label)} /><figcaption>{t(video.caption)}</figcaption></figure>)}
-              </div>}
-              {project.images?.length > 0 && <div className="additional-project-gallery">
-                {project.images.map(image => <figure key={image.src}><img src={assetUrl(image.src)} alt={t(image.alt)} loading="lazy" width="1280" height="720" /><figcaption>{t(image.caption)}</figcaption></figure>)}
-              </div>}
-              {project.screenshots?.length > 0 && <ProjectGallery screenshots={project.screenshots} projectName={project.galleryName || project.title} galleryClass={project.galleryClass} />}
-              {href && <a href={href} target="_blank" rel="noopener noreferrer" className="text-link">{t(project.linkLabel || 'Explore project')}<ArrowUpRight size={16} aria-hidden="true" /></a>}
-            </div>
-          </ProjectAccordion>
-        </Reveal>;
-      })}
+          <h3>{projectTitle(project, t)}</h3>
+          {project.organization && <p className="project-card-org">{project.organization}</p>}
+          <p className="project-card-description">{t(project.description)}</p>
+          <div className="domain-chips">{project.domains.map(id => <span key={id} className={`domain-chip domain-chip--${id}`}>{domainName(id)}</span>)}</div>
+          <ul className="tech-list" aria-label={t('Technologies')}>
+            {project.technologies.slice(0, 4).map(tech => <li key={tech}>{t(tech)}</li>)}
+            {project.technologies.length > 4 && <li className="tech-more">+{project.technologies.length - 4}</li>}
+          </ul>
+          <button type="button" className="project-card-open" onClick={() => showProject(project.id)} aria-haspopup="dialog">
+            {t('View case study')} <ArrowUpRight size={16} aria-hidden="true" />
+            <span className="sr-only">: {projectTitle(project, t)}</span>
+          </button>
+        </div>
+      </article>)}
     </div>
+
+    {openProject && <ProjectModal project={{ ...openProject, title: projectTitle(openProject, t) }} domainName={domainName} onClose={closeModal} />}
   </div></section>;
 }

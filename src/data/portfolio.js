@@ -17,9 +17,10 @@ export const profile = {
 
 export const navigation = [
     ['home', 'Home'],
+    ['about', 'About'],
+    ['projects', 'Projects'],
     ['experience', 'Experience'],
     ['skills', 'Skills'],
-    ['projects', 'Projects'],
     ['education', 'Education'],
     ['contact', 'Contact'],
 ];
@@ -136,6 +137,7 @@ export const skillGroups = [
 
 export const bluebox = {
     title: 'BlueBox',
+    domains: ['web', 'mobile', 'embedded'],
     subtitle: 'Smart Irrigation System',
     summary: 'A connected irrigation platform linking a mobile app and web dashboard to backend services and an ESP32-S3 field controller.',
     featuredImage: { src: 'images/bluebox/irrigation-test-setup.jpeg', alt: 'BlueBox irrigation test installation with connected pipes, valves, pressure filter, and controller hardware', caption: 'Real irrigation hardware used to integrate and validate the BlueBox controller with the valve and pressure system.' },
@@ -233,6 +235,7 @@ export const bluebox = {
 
 export const secome = {
     company: 'SECOME',
+    domain: 'web',
     title: 'Commercial Management Web Application',
     subtitle: 'Customer storefront · Orders · Quotes · Admin portal',
     summary: 'A web platform for SECOME customers to browse metal products, place orders, and retrieve quotes, with a secure administration area for day-to-day commercial operations.',
@@ -278,10 +281,69 @@ export const secome = {
     ],
 };
 
+// Projects are filtered on the page by these domains. Give every project a `domain` matching one of the ids,
+// or `domains: [...]` when it belongs to several.
+export const projectDomains = [
+    { id: 'web', label: 'Web development', short: 'Web', icon: 'PanelsTopLeft', description: 'Full-stack web applications with Java, .NET, React, and relational databases.' },
+    { id: 'mobile', label: 'Mobile development', short: 'Mobile', icon: 'Smartphone', description: 'Cross-platform mobile applications built with Flutter.' },
+    { id: 'embedded', label: 'Embedded systems & IoT', short: 'Embedded & IoT', icon: 'Cpu', description: 'Firmware, microcontrollers, and connected hardware.' },
+    { id: 'ai', label: 'Artificial intelligence', short: 'AI', icon: 'BrainCircuit', description: 'Speech and language models connected to real devices.' },
+];
+
 // Additional projects featured in the portfolio; the CV lists selected projects.
 export const additionalProjects = [
     {
+        id: 'rivo',
+        domains: ['embedded', 'ai'],
+        status: 'in-progress',
+        type: 'Personal project',
+        title: 'Rivo – Local AI Desk Robot',
+        description: 'Rivo is a small desk robot you can talk to. It answers with a voice and shows its emotions on an animated face. All the AI runs locally on my PC, so it works without a cloud API and no data leaves my network.',
+        icon: 'BrainCircuit',
+        cover: { src: 'images/rivo/rivo-dark.webp', srcLight: 'images/rivo/rivo-light.webp', alt: 'Illustration of Rivo, a desk robot with a smiling face on its screen', fit: 'logo' },
+        steps: [
+            'Hold the touch button and speak. The ESP32 records 16 kHz audio from an I2S microphone.',
+            'The ESP32 sends the audio over Wi-Fi to a Python server on my PC.',
+            'The server turns the speech into text with Whisper, writes a short reply with a local LLM (Ollama, qwen2.5:3b) that has its own personality, picks an emotion, and turns the reply into speech with Piper TTS.',
+            'The server returns a WAV file with the emotion in an HTTP header. The robot plays the voice on its speaker and changes its face on the OLED screen.',
+        ],
+        features: [
+            'Push-to-talk: hold the touch button to talk, or tap it for a fixed-length recording.',
+            'Spoken replies from a local LLM with its own personality.',
+            'Animated OLED face that shows emotions such as happy, sad, surprised, and sleepy.',
+            'Fully local AI: no cloud API, and no data leaves the network.',
+            'The face keeps animating while the robot is thinking.',
+            'Text mode for testing the AI and emotions without the microphone or speaker.',
+        ],
+        stack: [
+            { label: 'Hardware', items: ['ESP32-WROOM-32', 'INMP441 I2S microphone', 'MAX98357A amplifier + speaker', 'SSD1306 OLED', 'TTP223 touch button'] },
+            { label: 'Firmware', items: ['C++', 'Arduino framework', 'PlatformIO', 'FreeRTOS'] },
+            { label: 'Server', items: ['Python', 'FastAPI', 'Whisper', 'Ollama (qwen2.5:3b)', 'Piper TTS'] },
+            { label: 'Testing', items: ['pytest', 'Unity (native)', 'Wokwi'] },
+        ],
+        challenges: [
+            { title: 'Memory', text: 'The ESP32 has only about 120 KB of free contiguous RAM. The server keeps every reply under that limit by dropping sentences, then words, then cutting the WAV. The firmware uses a move-only RAII buffer so the audio is never copied.' },
+            { title: 'Real-time audio', text: 'The microphone and the speaker each run on their own I2S port and FreeRTOS task, with DC filtering and gain and volume control.' },
+            { title: 'Responsiveness', text: 'The HTTP request runs in a background task, so the face keeps animating while the robot thinks. The server runs the AI in a thread pool so it does not block.' },
+            { title: 'Clean architecture', text: 'A state machine (Idle, Listening, Thinking, Speaking, Error) makes the decisions and the hardware modules do the work. Strict folders separate pure logic (no Arduino) from drivers, services, and UI. Configuration is in separate files, and Wi-Fi secrets stay out of git.' },
+            { title: 'Testability', text: 'Each hardware part has its own PlatformIO test program: OLED, touch, microphone, speaker, network, and the full app. A text mode (a /talk_text endpoint and a "say" serial command) tests the AI and emotions without the microphone or speaker.' },
+        ],
+        testing: [
+            '64 fast pytest tests and 4 slow tests with the real models on the server.',
+            '21 native unit tests for the firmware logic.',
+            'An on-device test program for each hardware part.',
+        ],
+        learned: [
+            'Fitting a voice pipeline into about 120 KB of RAM, with size limits enforced on both the server and the device.',
+            'Running real-time I2S audio and a responsive UI side by side with FreeRTOS tasks.',
+            'Keeping embedded logic testable on a PC by separating it from the hardware.',
+        ],
+        technologies: ['ESP32', 'C++', 'FreeRTOS', 'Python', 'FastAPI', 'Whisper', 'Ollama', 'Piper TTS', 'PlatformIO', 'pytest'],
+        url: '',
+    },
+    {
         id: 'hand-led-wifi',
+        domain: 'embedded',
         type: 'Personal project',
         title: 'Hand Gesture LED Controller',
         period: 'Oct 2026',
@@ -297,13 +359,14 @@ export const additionalProjects = [
         ],
         technologies: ['Python', 'OpenCV', 'MediaPipe', 'ESP32', 'C++', 'PlatformIO', 'Wi-Fi / HTTP', 'Computer vision'],
         videos: [
-            { src: 'vedio/Enregistrement_HD_15s.mp4', label: 'Demo video of the Hand Gesture LED Controller', caption: 'Demo: the LEDs follow the raised fingers in real time', width: 1280, height: 1032 },
+            { src: 'vedio/Enregistrement_HD_15s.mp4', poster: 'images/hand-led-wifi/demo-poster.webp', label: 'Demo video of the Hand Gesture LED Controller', caption: 'Demo: the LEDs follow the raised fingers in real time', width: 1280, height: 1032 },
         ],
         url: 'https://github.com/mohamed-sellami04/hand-led-wifi',
         linkLabel: 'View source on GitHub',
     },
     {
         id: 'car-analyzer',
+        domain: 'mobile',
         organization: 'Institut International de Technologie (IIT)',
         logo: 'images/education/iit-logo.png',
         logoAlt: 'International Institute of Technology logo',
@@ -332,6 +395,7 @@ export const additionalProjects = [
     },
     {
         id: 'vehicle',
+        domain: 'embedded',
         organization: 'IEEE TRSYP',
         logo: 'images/ieee/ieee-ras-iit-sbc-logo.jpg',
         logoAlt: 'IEEE RAS IIT Student Branch Chapter logo',
@@ -355,6 +419,7 @@ export const additionalProjects = [
     },
     {
         id: 'after-sales',
+        domain: 'web',
         logo: 'images/education/iit-logo.png',
         logoAlt: 'International Institute of Technology logo',
         logoWide: true,

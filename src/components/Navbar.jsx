@@ -33,7 +33,7 @@ export default function Navbar() {
     const next = !darkMode;
     setDarkMode(next);
     document.documentElement.dataset.theme = next ? 'dark' : 'light';
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next ? '#0b1117' : '#ffffff');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next ? '#070b12' : '#f6f8fb');
     try { window.localStorage.setItem('portfolio-theme', next ? 'dark' : 'light'); } catch { /* The current tab still keeps the selected theme. */ }
   };
   return <header className={`site-header ${compact ? 'is-compact' : ''}`} ref={navRef}>

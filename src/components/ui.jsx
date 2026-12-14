@@ -1,10 +1,9 @@
-import { useEffect, useRef } from 'react';
-import { ArrowUpRight, ArrowDownRight, Download, Github, Linkedin, Mail, Code2, Cpu, PanelsTopLeft, Server, Database, GitBranch, ShieldCheck, SlidersHorizontal, CalendarClock, Hand, Gauge, Radio, Bell, ScanLine, CircuitBoard, TestTubes, Smartphone, Waves } from 'lucide-react';
+import { ArrowUpRight, ArrowDownRight, Download, Github, Linkedin, Mail, Code2, Cpu, PanelsTopLeft, Server, Database, GitBranch, ShieldCheck, SlidersHorizontal, CalendarClock, Hand, Gauge, Radio, Bell, ScanLine, CircuitBoard, TestTubes, Smartphone, Waves, BrainCircuit } from 'lucide-react';
 import { profile } from '../data/portfolio';
 import { assetUrl, safeExternalUrl, validEmail } from '../lib/utils';
 import { useLanguage } from '../i18n';
 
-const icons = { Code2, Cpu, PanelsTopLeft, Server, Database, GitBranch, ShieldCheck, SlidersHorizontal, CalendarClock, Hand, Gauge, Radio, Bell, Download, ScanLine, CircuitBoard, TestTubes, Smartphone, Waves };
+const icons = { Code2, Cpu, PanelsTopLeft, Server, Database, GitBranch, ShieldCheck, SlidersHorizontal, CalendarClock, Hand, Gauge, Radio, Bell, Download, ScanLine, CircuitBoard, TestTubes, Smartphone, Waves, BrainCircuit };
 export function Icon({ name, ...props }) { const Component = icons[name] || Code2; return <Component aria-hidden="true" {...props} />; }
 
 export function Button({ children, href, variant = 'primary', className = '', ...props }) {
@@ -37,19 +36,9 @@ export function SocialLinks({ labels = false }) {
   </div>;
 }
 
-export function Reveal({ children, className = '', delay = 0 }) {
-  const ref = useRef(null);
-  useEffect(() => {
-    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const el = ref.current;
-    el.classList.add('reveal-ready');
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { el.classList.add('is-visible'); observer.disconnect(); }
-    }, { threshold: 0.04 });
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-  return <div ref={ref} className={className} style={{ '--reveal-delay': `${delay}ms` }}>{children}</div>;
+// Plain wrapper kept for layout. The site intentionally has no scroll animations.
+export function Reveal({ children, className = '' }) {
+  return <div className={className || undefined}>{children}</div>;
 }
 
 export function TextLink({ href, children, diagonal = true }) {
