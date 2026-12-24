@@ -12,6 +12,12 @@ const experienceGroups = [
     label: 'Professional internship',
   },
   {
+    id: 'freelance',
+    title: 'Freelance work',
+    description: 'Websites built for clients.',
+    label: 'Freelance',
+  },
+  {
     id: 'community',
     title: 'Leadership & community',
     description: 'IEEE RAS IIT SBC and Scouts.',
@@ -49,7 +55,7 @@ export default function Experience() {
                     <p className="experience-card-description">{t(item.description)}</p>
                     {item.points.length > 0 && <ul>{item.points.map(point => <li key={point}>{t(point)}</li>)}</ul>}
                     <div className="tags">{item.tags.map(tag => <Tag key={tag}>{t(tag)}</Tag>)}</div>
-                    {featured && <a href="#project-bluebox" className="text-link">{t('Explore the project')} <ArrowUpRight size={15} aria-hidden="true" /></a>}
+                    {item.project && <a href={`#project-${item.project}`} className="text-link">{t('Explore the project')} <ArrowUpRight size={15} aria-hidden="true" /></a>}
                   </div>
                 </Reveal>;
               })}
