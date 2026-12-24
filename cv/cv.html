@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mohamed Yahya Sellami - CV</title>
+<!--
+  Source of public/cv/Mohamed-Yahya-Sellami-CV.pdf.
+  Edit this file, then run `npm run cv` to rebuild the PDF (needs Google Chrome).
+  The page must stay on one A4 sheet: if it overflows, lower --k a little.
+-->
+<style>
+  @font-face { font-family: 'CV Sans'; src: url('fonts/DejaVuSans.ttf'); font-weight: 400; }
+  @font-face { font-family: 'CV Sans'; src: url('fonts/DejaVuSans-Bold.ttf'); font-weight: 700; }
+  @page { size: A4; margin: 0; }
+
+  :root {
+    --k: 0.9;             /* overall text scale; 1 = the original CV sizes */
+    --ink: #18212a;       /* main text */
+    --muted: #66717b;     /* dates and places */
+    --rule: #d8dfe5;      /* thin separators */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 210mm; height: 297mm; }
+  body { font-family: 'CV Sans', sans-serif; color: var(--ink); font-size: calc(7.7pt * var(--k)); line-height: 1.2; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* No ligatures: "fi" and "ff" must stay separate letters so ATS tools can read words like "firmware". */
+  * { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0; }
+  a { color: inherit; text-decoration: none; }
+  .page { position: relative; width: 210mm; height: 297mm; padding: 30pt 40pt 24pt; overflow: hidden; }
+
+  /* Header */
+  header { position: relative; padding-inline-end: 110pt; margin-bottom: calc(12pt * var(--k)); }
+  h1 { font-size: calc(21pt * var(--k)); font-weight: 700; letter-spacing: .02em; line-height: 1.15; }
+  .headline { margin-top: 3pt; font-size: calc(9.2pt * var(--k)); font-weight: 700; }
+  .degree { margin-top: 3pt; font-size: calc(8pt * var(--k)); }
+  .contact { margin-top: calc(7pt * var(--k)); list-style: none; font-size: calc(7.8pt * var(--k)); display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; justify-content: start; column-gap: 22pt; }
+  .contact li { display: flex; align-items: center; gap: 6pt; line-height: calc(12pt * var(--k)); }
+  .contact svg { width: 8pt; height: 8pt; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .contact .link { text-decoration: underline; text-underline-offset: 1.5pt; text-decoration-thickness: .4pt; }
+  .photo { position: absolute; top: 10pt; right: 2pt; width: 85pt; height: 85pt; border-radius: 50%; object-fit: cover; }
+
+  /* Columns */
+  .columns { display: grid; grid-template-columns: minmax(0, 1fr) 166pt; column-gap: 20pt; }
+  section { margin-bottom: calc(10pt * var(--k)); }
+  h2 { font-size: calc(11pt * var(--k)); font-weight: 700; letter-spacing: .03em; padding-bottom: 2.5pt; border-bottom: .65pt solid var(--ink); margin-bottom: calc(6pt * var(--k)); }
+
+  /* Experience */
+  .job { padding-bottom: calc(6pt * var(--k)); margin-bottom: calc(6pt * var(--k)); border-bottom: .4pt solid var(--rule); }
+  .job:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+  .role { font-size: calc(8.9pt * var(--k)); font-weight: 700; }
+  .org { font-size: calc(8.6pt * var(--k)); font-weight: 700; }
+  .when { margin: 1pt 0 calc(3pt * var(--k)); font-size: calc(7.2pt * var(--k)); color: var(--muted); }
+  .job p + ul { margin-top: 1pt; }
+  ul.dots { list-style: none; }
+  ul.dots li { position: relative; padding-inline-start: 8pt; }
+  ul.dots li::before { content: '•'; position: absolute; inset-inline-start: 0; }
+
+  /* Education */
+  .school + .school { margin-top: calc(5pt * var(--k)); }
+  .school strong { display: block; font-size: calc(7.8pt * var(--k)); }
+  .school span { font-size: calc(7.2pt * var(--k)); }
+
+  /* Right column */
+  .skill + .skill { margin-top: calc(4pt * var(--k)); }
+  .skill h3, .orgs h3 { font-size: calc(8.2pt * var(--k)); font-weight: 700; margin-bottom: 1pt; }
+  .skill p, .side-list { font-size: calc(7.8pt * var(--k)); line-height: 1.3; }
+  .langs { list-style: none; font-size: calc(8.2pt * var(--k)); line-height: 1.35; }
+  .orgs h3.small { font-size: calc(7.7pt * var(--k)); }
+  .orgs .block + .block { margin-top: calc(5pt * var(--k)); }
+
+  /* Projects */
+  .projects { font-size: calc(7.8pt * var(--k)); }
+  .projects li + li { margin-top: calc(4pt * var(--k)); }
+  .projects .meta { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>MOHAMED YAHYA SELLAMI</h1>
+    <p class="headline">Junior Full-Stack &amp; IoT Developer | Software Testing</p>
+    <p class="degree">Bachelor’s Degree in Computer Science and Information Systems</p>
+    <ul class="contact">
+      <li><svg viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><a href="mailto:sellamimohamedyahya4@gmail.com">sellamimohamedyahya4@gmail.com</a></li>
+      <li><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+21650339160">+216 50339160</a></li>
+      <li><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Sfax, Tunisia</li>
+      <li><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg><a class="link" href="https://www.linkedin.com/in/mohamed-yahya-sellami-7b12562b7/">linkedin.com/in/mohamed-yahya-sellami-7b12562b7/</a></li>
+      <li><svg viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><a class="link" href="https://github.com/mohamed-sellami04">github.com/mohamed-sellami04</a></li>
+      <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><a href="https://yahya-sellami-portfolio.vercel.app/">yahya-sellami-portfolio.vercel.app/</a></li>
+    </ul>
+    <img class="photo" src="photo.png" alt="">
+  </header>
+
+  <div class="columns">
+    <main>
+      <section>
+        <h2>SUMMARY</h2>
+        <p>Computer Science and Information Systems graduate experienced in full-stack development, IoT systems, hardware-software integration, and software testing across backend, web, mobile, and embedded environments. Focused on reliability, software quality, and problem solving.</p>
+      </section>
+
+      <section>
+        <h2>EXPERIENCE</h2>
+        <div class="job">
+          <p class="role">Freelance Web Developer</p>
+          <p class="org">SECOME</p>
+          <p class="when">12/2026 | Sfax, Tunisia</p>
+          <p>Built the company website of SECOME, a metal and mechanical construction company, live at <a href="https://secome.vercel.app/fr">secome.vercel.app</a>.</p>
+          <ul class="dots">
+            <li>Developed the site with Next.js 16, React 19, and TypeScript in French, Arabic (right-to-left), and English.</li>
+            <li>Built a 3D product designer with three.js and React Three Fiber: 24 models generated in code and updated live from dimension, colour, and finish options.</li>
+            <li>Implemented a quote form with photo and PDF upload (in-browser image compression, server-side file-type checks), emailed with Nodemailer; deployed on Vercel.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <p class="role">Full-Stack &amp; IoT Developer Intern</p>
+          <p class="org">BlueBox Labs</p>
+          <p class="when">02/2026 - 06/2026 | Sfax, Tunisia</p>
+          <p>Contributed to the BlueBox smart irrigation platform across backend services, web and mobile applications, and embedded controllers.</p>
+          <ul class="dots">
+            <li>Developed Spring Boot REST APIs with PostgreSQL for devices, irrigation programs, logs, and real-time status updates.</li>
+            <li>Built React dashboard features for monitoring, device configuration, reporting, and irrigation management.</li>
+            <li>Developed Flutter features for onboarding, remote valve control, scheduling, and live monitoring.</li>
+            <li>Integrated MQTT and REST/JSON exchanges between controllers, backend services, and applications; added Firebase Cloud Messaging alerts.</li>
+            <li>Implemented ESP32-S3 firmware in C/C++ for valve control, state synchronization, sensor monitoring, and status reporting.</li>
+            <li>Worked on OTA firmware updates and bootloader development.</li>
+            <li>Performed API, integration, and system testing; investigated functional issues and data exchange failures across platform components.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <p class="role">Full-Stack Development Intern</p>
+          <p class="org">SECOME</p>
+          <p class="when">06/2025 - 08/2025 | Sfax, Tunisia</p>
+          <ul class="dots">
+            <li>Developed a React and Spring Boot web application, integrating a responsive frontend with a secure and efficient backend to improve user experience and system performance.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <p class="role">Frontend Development Intern</p>
+          <p class="org">FUTURE PROOF</p>
+          <p class="when">08/2024 - 09/2024 | Sfax, Tunisia</p>
+          <ul class="dots">
+            <li>Developed and enhanced dynamic web interfaces using React.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <p class="role">Computer Hardware Intern</p>
+          <p class="org">I TECH</p>
+          <p class="when">06/2024 - 07/2024 | Sfax, Tunisia</p>
+          <ul class="dots">
+            <li>Gained practical experience in computer hardware components, installation, configuration, and troubleshooting.</li>
+          </ul>
+        </div>
+      </section>
+
+
+      <section class="projects-section">
+        <h2>PROJECTS</h2>
+        <ul class="dots projects">
+          <li><strong>Rivo, Voice AI Desk Robot (Personal Project)</strong> <span class="meta">| 11/2026 - Present | Sfax, Tunisia</span><br>Built an offline voice assistant in Python (faster-whisper, Ollama with Qwen2.5 3B, Piper) served through FastAPI, with a custom system prompt and each AI component tested separately; designing the ESP32 robot (OLED face, I2S microphone and speaker).</li>
+          <li><strong>Hand Gesture LED Controller</strong> <span class="meta">| 10/2026 | Sfax, Tunisia</span><br>Developed a real-time hand gesture control system using Python, OpenCV and MediaPipe hand tracking to switch five LEDs on an ESP32 over Wi-Fi (HTTP); implemented C++ firmware (PlatformIO) with request validation, heartbeat and failsafe timeout.</li>
+          <li><strong>Smart Autonomous Vehicle</strong> <span class="meta">| 10/2025 - 11/2025 | Sfax, Tunisia</span><br>Collaborated with a team in the Smart Autonomous Vehicle Challenge to develop a Raspberry Pi autonomous vehicle; contributed to sensor-based navigation and obstacle detection, strengthening embedded systems, hardware, and teamwork skills.</li>
+          <li><strong>After-Sales Services Web Application</strong> <span class="meta">| 05/2025 - 06/2025 | Sfax, Tunisia</span><br>Developed a .NET and SQL Server application with 2 separate interfaces for administrators and clients, secure data management, scalable clean architecture, and an intuitive user experience.</li>
+        </ul>
+      </section>
+    </main>
+
+    <aside>
+      <section>
+        <h2>SKILLS</h2>
+        <div class="skill"><h3>Software Testing &amp; QA</h3><p>API testing, functional testing, integration testing, system testing, regression testing, debugging</p></div>
+        <div class="skill"><h3>Programming Languages</h3><p>C, C++, C#, Python, Java, JavaScript, TypeScript, Dart, SQL</p></div>
+        <div class="skill"><h3>Embedded Systems &amp; IoT</h3><p>ESP32-S3, ESP32, Raspberry Pi, embedded systems, firmware development in C/C++, MQTT, HTTP, Wi-Fi, OTA updates, bootloader, embedded GUI, TFT displays, hardware-software integration</p></div>
+        <div class="skill"><h3>Web &amp; Mobile</h3><p>React, Next.js, three.js, Flutter, HTML, CSS</p></div>
+        <div class="skill"><h3>Backend &amp; APIs</h3><p>Spring Boot, .NET, FastAPI, REST APIs, JSON, Firebase Cloud Messaging</p></div>
+        <div class="skill"><h3>AI &amp; Cloud</h3><p>AI, Computer Vision, OpenCV, MediaPipe, Speech Recognition, Text-to-Speech, Ollama, Local LLMs, Prompt Engineering, AWS</p></div>
+        <div class="skill"><h3>Databases</h3><p>PostgreSQL, MySQL, Oracle, SQL Server</p></div>
+        <div class="skill"><h3>Version Control</h3><p>Git, GitHub, Bitbucket</p></div>
+        <div class="skill"><h3>Tools &amp; Containers</h3><p>Docker, PlatformIO, Android Studio, Vercel</p></div>
+      </section>
+
+      <section>
+        <h2>EDUCATION</h2>
+        <div class="school"><strong>Engineering Cycle in Computer Science - In Progress</strong><span>Institut International de Technologie - IIT | 2026 - Present | Evening classes</span></div>
+        <div class="school"><strong>Bachelor’s Degree in Computer Science and Information Systems</strong><span>Institut International de Technologie - IIT | 2023 - 2026</span></div>
+        <div class="school"><strong>Baccalaureate in Technical Sciences</strong><span>Lycée Ibn Rachik, Sfax | 2023</span></div>
+      </section>
+      <section>
+        <h2>LANGUAGES</h2>
+        <ul class="langs"><li>Arabic: Native</li><li>English: B1</li><li>French: B1</li></ul>
+      </section>
+
+      <section class="orgs">
+        <h2>ORGANISATIONS</h2>
+        <div class="block">
+          <h3 class="small">IEEE RAS IIT SBc</h3>
+          <ul class="dots side-list"><li>Mentor | 01/2026 - Present</li><li>Chair | 01/2025 - 12/2025</li><li>Project Manager | 05/2024 - 12/2024</li></ul>
+        </div>
+        <div class="block">
+          <h3>Scouts, Scout Leader</h3>
+          <p class="side-list">2019 - Present</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>SOFT SKILLS</h2>
+        <ul class="dots side-list"><li>Leadership and team motivation</li><li>Decision-making and problem solving</li><li>Stress management</li><li>Clear and effective team communication</li></ul>
+      </section>
+    </aside>
+  </div>
+
+</div>
+</body>
+</html>

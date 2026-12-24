@@ -131,13 +131,21 @@ The experience, education, project, language, and association details are based 
 
 ## 2. Current CV PDF
 
-A copy of the supplied CV is included at:
+The CV is served from:
 
 ```text
 public/cv/Mohamed-Yahya-Sellami-CV.pdf
 ```
 
-All Download CV buttons link to this file and save it as `Mohamed_Yahya_Sellami_CV.pdf`. To replace it later, overwrite this file or update `profile.cv` and `profile.cvDownloadName` in `src/data/portfolio.js`. The PDF is not automatically regenerated when you edit the website.
+All Download CV buttons link to this file and save it as `Mohamed_Yahya_Sellami_CV.pdf`. To use another file, update `profile.cv` and `profile.cvDownloadName` in `src/data/portfolio.js`.
+
+The PDF is built from `cv/cv.html` (with the photo in `cv/photo.png` and the DejaVu Sans fonts in `cv/fonts/`). To change the CV, edit `cv/cv.html`, then run:
+
+```bash
+npm run cv
+```
+
+This prints the page to the PDF with Google Chrome (set `CHROME_PATH` if Chrome is installed somewhere unusual). Keep the CV on one A4 page: if text gets cut off at the bottom, lower `--k` at the top of `cv/cv.html` a little. The PDF is not regenerated when you edit the website itself.
 
 ## 3. Profile photo
 
