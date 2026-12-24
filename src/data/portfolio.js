@@ -444,6 +444,8 @@ export const additionalProjects = [
     },
     {
         id: 'car-analyzer',
+        start: '2025',
+        period: '2025',
         domain: 'mobile',
         organization: 'Institut International de Technologie (IIT)',
         logo: 'images/education/iit-logo.png',
