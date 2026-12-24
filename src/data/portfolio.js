@@ -312,6 +312,7 @@ export const projectDomains = [
 export const additionalProjects = [
     {
         id: 'secome-website',
+        start: '2026-12', // used to sort the project grid, newest first
         domain: 'web',
         organization: 'SECOME',
         logo: 'images/secome/secome-logo.png',
@@ -369,6 +370,7 @@ export const additionalProjects = [
     },
     {
         id: 'rivo',
+        start: '2026-11',
         domains: ['embedded', 'ai'],
         status: 'in-progress',
         type: 'Personal project',
@@ -418,6 +420,7 @@ export const additionalProjects = [
     },
     {
         id: 'hand-led-wifi',
+        start: '2026-10',
         domain: 'embedded',
         type: 'Personal project',
         title: 'Hand Gesture LED Controller',
@@ -470,6 +473,7 @@ export const additionalProjects = [
     },
     {
         id: 'vehicle',
+        start: '2025-10',
         domain: 'embedded',
         organization: 'IEEE TRSYP',
         logo: 'images/ieee/ieee-ras-iit-sbc-logo.jpg',
@@ -494,6 +498,7 @@ export const additionalProjects = [
     },
     {
         id: 'after-sales',
+        start: '2025-05',
         domain: 'web',
         logo: 'images/education/iit-logo.png',
         logoAlt: 'International Institute of Technology logo',

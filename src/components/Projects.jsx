@@ -9,11 +9,13 @@ import ProjectCaseStudy from './ProjectCaseStudy';
 import ProjectModal from './ProjectModal';
 import { useLanguage } from '../i18n';
 
-// One list for every project card. Order here is the order of the grid.
+// One list for every project card, sorted by start date (YYYY-MM), newest first.
+// Projects without a start date go last.
 const projects = [
   {
     id: 'bluebox',
     featured: true,
+    start: '2026-02',
     title: bluebox.title,
     subtitle: bluebox.subtitle,
     organization: 'BlueBox Labs',
@@ -29,6 +31,7 @@ const projects = [
   },
   {
     id: 'secome',
+    start: '2025-06',
     title: secome.title,
     organization: secome.company,
     period: 'Jun 2025 — Aug 2025',
@@ -51,7 +54,7 @@ const projects = [
       Body: () => <ProjectCaseStudy project={project} />,
     };
   }),
-];
+].sort((a, b) => (b.start || '').localeCompare(a.start || ''));
 
 // BlueBox keeps its brand name and translates only its subtitle.
 const projectTitle = (project, t) => (project.subtitle ? `${project.title} ${t(project.subtitle)}` : t(project.title));

@@ -519,8 +519,9 @@ html[dir='rtl'] .album-viewer-nav svg { transform: scaleX(-1); }
   .hero-side { max-width: 620px; }
   .about-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 44px; }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .project-grid--all .project-card--featured { grid-row: auto; }
-  .project-card--featured .project-cover { min-height: 280px; }
+  /* Two columns: the featured card takes one cell, so the date order never leaves a gap. */
+  .project-grid--all .project-card--featured { grid-column: auto; grid-row: auto; }
+  .project-card--featured .project-cover { flex: 0 0 auto; height: 190px; min-height: 0; }
   .platform-layers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact-grid { grid-template-columns: 1fr; gap: 40px; }
